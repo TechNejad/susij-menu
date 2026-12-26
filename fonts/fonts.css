@@ -1,0 +1,6 @@
+/* All fonts are open licence (SIL OFL) and served from this folder, so nothing loads from outside. */
+@font-face{font-family:Vazirmatn;src:url(vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:Vazirmatn;src:url(vazirmatn-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2012-206F,U+20AC,U+2122}
+@font-face{font-family:Lalezar;src:url(lalezar.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Marhey;src:url(marhey.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Kufam;src:url(kufam.woff2) format("woff2");font-weight:900;font-display:swap}
