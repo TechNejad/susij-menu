@@ -41,9 +41,9 @@ const DISHES = [
 ];
 
 const EXTRAS = [
-  { id: "topping", name: "تاپینگ پاستا", price: 150, of: [
+  { id: "topping", name: "تاپینگ پاستا", price: 250, of: [
     { name: "فلفل کاپی", img: "topping-pepper" }, { name: "پنیر هالومی", img: "topping-halloumi" } ] },
-  { id: "sauce", name: "سس دس‌ساز", price: 150, of: [
+  { id: "sauce", name: "سس دس‌ساز", price: 200, of: [
     { name: "تند سبز", img: "sauce-green" }, { name: "تند قرمز", img: "sauce-red" }, { name: "سیر", img: "sauce-garlic" }, { name: "تارتار", img: "sauce-tartar" } ] }
 ];
 
