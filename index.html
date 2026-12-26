@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منوی آنلاین سوسیج</title>
-<meta name="claude:search" content="Three working versions of an online Persian menu for the handmade-sausage kitchen Susij, for choosing one: a gingham tablecloth, the printed menu brought to life and a turning wheel of dishes. Tabs switch version, and on a computer a toggle shows each one at phone or desktop size.">
+<meta name="claude:search" content="Four working versions of an online Persian menu for the handmade-sausage kitchen Susij, for choosing one: a gingham tablecloth, the printed menu brought to life, a turning wheel of dishes, and that wheel on the tablecloth. Tabs switch version, and on a computer a toggle shows each one at phone or desktop size.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light;--ink:#120f0e;--cream:#F4F1DD;--red:#BF0000}
@@ -25,7 +25,7 @@ h1{font-size:16px;font-weight:700;align-self:center;padding-inline-start:18px;wh
 #view{flex:1;display:grid;place-items:center;overflow:hidden}
 iframe{border:0;background:#fff;width:100%;height:100%;display:block}
 .phone iframe{width:390px;height:844px;flex:none;border:10px solid var(--ink);border-radius:44px;box-sizing:content-box;zoom:var(--z,1)}
-@media (max-width:760px){h1,.size{display:none}.tabs{justify-content:flex-start}.tabs button{flex:1;padding:0 12px;min-height:48px}#note{font-size:14px;padding:6px 12px}.phone iframe{width:100%;height:100%;border:0;border-radius:0;zoom:1}}
+@media (max-width:760px){h1,.size{display:none}.tabs{justify-content:flex-start}.tabs button{flex:1 0 auto;padding:0 8px;min-height:48px;font-size:clamp(13.5px,3.9vw,16px)}#note{font-size:14px;padding:6px 12px}.phone iframe{width:100%;height:100%;border:0;border-radius:0;zoom:1}}
 </style>
 <meta name="robots" content="noindex">
 </head>
@@ -40,7 +40,8 @@ iframe{border:0;background:#fff;width:100%;height:100%;display:block}
 const V = [
   ["sofre", "۱. سفره", "منوج روی سفره‌ی چهارخونه. روی هر غذا بزن تا فیشش باز بشه."],
   ["menuj", "۲. منوج زنده", "همون منوج چاپی، ولی زنده. یه سوسیج انتخاب کن تا غذاهاش روشن بمونه."],
-  ["charkh", "۳. چرخ", "هر بار یه غذا، تمام‌صفحه. ورق بزن تا بعدی بیاد."]
+  ["charkh", "۳. چرخ", "هر بار یه غذا، تمام‌صفحه. ورق بزن تا بعدی بیاد."],
+  ["charkh-sofre", "۴. چرخ و سفره", "همون چرخ، روی سفره‌ی چهارخونه."]
 ];
 const $ = id => document.getElementById(id);
 $("tabs").innerHTML = V.map(v => `<button type="button" role="tab" data-v="${v[0]}">${v[1]}</button>`).join("");
