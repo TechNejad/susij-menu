@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منوج سوسیج</title>
+<meta name="claude:search" content="Online Persian menu for the handmade-sausage kitchen Susij. A wheel of dishes, one at a time on a full-colour screen; the button in the corner opens the whole menu laid out on a red gingham tablecloth, all on one screen.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light;--bg:#1F3D2B;--fg:#F4F1DD;--ink:#120f0e;--cream:#F4F1DD;--red:#BF0000}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font:500 17px/1.75 Vazirmatn,Tahoma,sans-serif;transition:background-color .7s,color .4s;overscroll-behavior:none}
+h1,h2,.num,.k{font-family:Kufam,Vazirmatn,sans-serif;font-weight:900;line-height:1.08;font-feature-settings:"liga" 0,"dlig" 0,"calt" 0}
+img{display:block;max-width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab;overflow:hidden}
+#stage:active{cursor:grabbing}
+.b{position:absolute;left:0;top:0;will-change:transform;display:grid;place-items:center}
+.b .in{width:100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1),filter .3s}
+.b img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(-16px 22px 16px rgba(0,0,0,.38))}
+.b.on:hover .in{transform:scale(1.07) rotate(5deg)}
+.b .set{display:grid;gap:7%;width:100%;aspect-ratio:1;align-content:center;grid-template-columns:1fr 1fr}
+header{position:fixed;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:clamp(14px,2vw,28px) clamp(16px,3.4vw,52px);z-index:5;pointer-events:none}
+header>*{pointer-events:auto}
+header .logo{height:clamp(46px,6vw,78px);width:auto;display:block;fill:currentColor}
+.pill{background:var(--bg);border:3px solid currentColor;padding:7px 18px 9px;font:900 clamp(15px,1.3vw,19px)/1.4 Kufam,Vazirmatn;transition:background .2s,color .2s}
+@media (hover:hover){.pill:hover{background:var(--fg);color:var(--bg)}}
+#say{position:fixed;z-index:4;inset-inline-start:clamp(16px,3.4vw,52px);top:52%;transform:translateY(-50%);width:min(43vw,620px);pointer-events:none}
+#say h1{font-size:clamp(34px,min(4.8vw,8.6vh),76px)}
+#say .num{display:block;font-size:clamp(70px,min(12vw,21vh),190px);line-height:1;margin-block:.06em -.12em}
+#say ul{list-style:none;padding:0;font-size:clamp(16px,1.5vw,21px);font-weight:600;line-height:1.7}
+.who{display:flex;gap:26px;margin-top:20px}
+.who span{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.who img{width:74px;height:64px;object-fit:contain}
+.sw{animation:sw .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes sw{from{transform:translateY(26px)}}
+#cats{position:fixed;z-index:5;bottom:clamp(12px,2.2vw,30px);inset-inline:clamp(10px,3.4vw,52px);display:flex;align-items:center;gap:clamp(2px,1vw,14px)}
+#cats .k{font-size:clamp(15px,1.7vw,24px);padding:10px clamp(8px,1vw,14px);opacity:.62;border-bottom:4px solid transparent;transition:opacity .2s}
+#cats .k.on{opacity:1;border-color:currentColor}
+#cats .k:hover{opacity:1}
+.step{margin-inline-start:clamp(10px,2vw,30px);display:flex;gap:8px}
+.step button{width:54px;height:54px;border:3px solid currentColor;display:grid;place-items:center;transition:background .2s,color .2s}
+.step svg{width:24px;fill:none;stroke:currentColor;stroke-width:4}
+@media (hover:hover){.step button:hover{background:var(--fg);color:var(--bg)}}
+@media (max-width:820px){
+ #say{top:var(--top);transform:none;width:auto;inset-inline:18px}
+ #say .row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+ #say h1{font-size:clamp(28px,8.6vw,38px);flex:1}
+ #say .num{font-size:clamp(50px,16vw,72px);margin:0;line-height:.86}
+ #say ul{margin-top:10px;font-size:16px;line-height:1.6}
+ #say li{display:inline}#say li+li::before{content:"، "}
+ .who{margin-top:14px;gap:16px}.who span{font-size:15px}.who img{width:56px;height:48px}
+ #cats{justify-content:space-between}.step{display:none}
+}
+@media (min-width:821px) and (max-height:700px){
+ header .logo{height:46px}
+ #say{top:51%}#say h1{font-size:min(4vw,7.6vh)}#say .num{font-size:min(11vw,21vh)}
+ #say ul{font-size:16px;line-height:1.6}#say li{display:inline}#say li+li::before{content:"، "}
+ .who{margin-top:8px}.who span{font-size:15px}.who img{width:52px;height:44px}
+}
+@media (max-width:820px) and (max-height:620px){.who{display:none}#say h1{font-size:26px}#say .num{font-size:46px}#say ul{font-size:15px}}
+</style>
+<div id="stage" aria-hidden="true"></div>
+<header><div id="logo"></div><button type="button" class="pill" id="open">همه‌ی منوج</button></header>
+<main id="say" aria-live="polite"></main>
+<div id="cats" role="group" aria-label="بخش‌های منوج"></div>
+
+<style>
+/* The whole menu on the tablecloth: 6 x 2 on a wide screen, 3 x 4 on a phone, in the same order */
+dialog{--sq:clamp(56px,6.2vw,96px);border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden auto;overscroll-behavior:contain;color:var(--ink);background-color:#fdf6f5;
+ background-image:repeating-linear-gradient(0deg,rgba(60,0,10,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(60,0,10,.035) 0 1px,transparent 1px 3px),linear-gradient(90deg,rgba(201,8,32,.33) 50%,transparent 50%),linear-gradient(rgba(201,8,32,.33) 50%,transparent 50%);
+ background-size:auto,auto,var(--sq) var(--sq),var(--sq) var(--sq);background-attachment:local}
+dialog[open]{animation:lay .42s cubic-bezier(.2,.85,.3,1)}
+@keyframes lay{from{transform:translateY(-100%)}}
+dialog[open] .grid{animation:still .5s}@keyframes still{from,to{pointer-events:none}} /* nothing lifts while the cloth is still moving */
+#all{min-height:100%;display:flex;flex-direction:column}
+.top{flex:none;display:flex;justify-content:space-between;align-items:center;padding:clamp(14px,2vw,28px) clamp(16px,3.4vw,52px)}
+.top .logo{display:block;height:clamp(46px,6vw,78px);width:auto;fill:var(--ink)}
+.top .pill{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+@media (hover:hover){.top .pill:hover{background:var(--cream);color:var(--ink)}}
+.grid{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(6px,1.4vh,18px) clamp(8px,1.5vw,28px);width:min(1720px,100%);min-height:380px;margin-inline:auto;padding:0 clamp(16px,3.4vw,52px) clamp(10px,2vh,26px)}
+.d{display:flex;flex-direction:column;align-items:center;align-self:center;justify-self:center;width:100%;max-height:100%;gap:clamp(4px,.9vh,10px);padding:0;touch-action:manipulation}
+.d .pic{position:relative;flex:0 1 auto;min-height:0;width:100%;aspect-ratio:1;rotate:var(--rot);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.d .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(-7px 9px 7px rgba(60,0,8,.42))}
+.d .pic.two img{width:54%;height:54%}.d .pic.two img:first-child{inset:5% auto auto 3%}.d .pic.two img:last-child{inset:auto 3% 3% auto}
+.d .pic.four img{width:42%;height:42%}.d .pic.four img:nth-child(1){inset:6% auto auto 6%}.d .pic.four img:nth-child(2){inset:6% 6% auto auto}.d .pic.four img:nth-child(3){inset:auto auto 4% 6%}.d .pic.four img:nth-child(4){inset:auto 6% 4% auto}
+.slip{flex:none;max-width:100%;background:var(--cream);padding:6px 14px 3px;text-align:center;font:400 clamp(16px,1.45vw,24px)/1.15 Lalezar,Vazirmatn,sans-serif;white-space:nowrap;box-shadow:-3px 5px 9px rgba(60,0,8,.34);rotate:calc(var(--rot) * -.3);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.slip i{display:block;font-style:normal;color:var(--red);font-size:1.4em;line-height:1.05}
+@media (hover:hover){.d:hover{z-index:2}.d:hover .pic{transform:scale(1.12) rotate(5deg)}.d:hover .slip{transform:translateY(6px) scale(1.05)}}
+.foot{flex:none;background:var(--cream);display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(18px,2.4vw,40px);padding:7px clamp(16px,3.4vw,52px);font-size:clamp(13px,1.28vw,15px);font-weight:600;line-height:1.9}
+.foot a{text-underline-offset:5px}
+@media (max-aspect-ratio:1/1){
+ .top{height:64px;padding-block:14px 4px}.top .logo{height:46px}
+ .grid{flex:none;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:9px 8px;height:calc(100vh - 98px);height:calc(100dvh - 98px);min-height:530px;padding:0 10px 11px}
+ .d{gap:5px}
+ .slip{padding:3px clamp(5px,2vw,14px) 0;font-size:clamp(13px,min(3.9vw,2.3vh),24px)}.slip i{font-size:1.32em;line-height:1}
+ .foot{font-size:15px;flex-direction:column;align-items:center;padding-block:3px 18px}
+ .foot a{min-height:40px;display:flex;align-items:center}
+}
+@media (min-aspect-ratio:1/1) and (max-height:700px){.top{padding-block:12px}.top .logo{height:46px}.slip{font-size:clamp(14px,1.5vw,18px)}}
+</style>
+<dialog id="dlg" aria-label="همه‌ی منوج"><div id="all"></div></dialog>
+
+<script src="menu.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const LOOK = { salad:["#1F3D2B","#F4F1DD"], pesto:["#5C6B1B","#F4F1DD"], tomato:["#BF0000","#F4F1DD"], cheddar:["#F2A033","#120f0e"], platefries:["#41152C","#F4F1DD"], platemash:["#F3DC8E","#120f0e"], sturkij:["#DE6A2C","#120f0e"], sitalian:["#E5E4C8","#120f0e"], schorizo:["#7E0F12","#F4F1DD"], fries:["#F6C338","#120f0e"], topping:["#120f0e","#F4F1DD"], sauce:["#ACA674","#120f0e"] };
+// Every dish plus the toppings (after the pastas) and the sauces (at the end) is one stop on the wheel
+const S = [];
+DISHES.forEach(d => { S.push(d); if (d.id === "cheddar") S.push({ ...EXTRAS[0], cat: "pasta" }); }); S.push({ ...EXTRAS[1], cat: "side" });
+const N = S.length, stage = $("stage");
+$("logo").innerHTML = logo("fa");
+
+const els = S.map((d, i) => { const e = document.createElement("div"); e.className = "b"; stage.append(e); return e; });
+const fill = i => { const e = els[i], d = S[i]; if (e.firstChild) return;
+  e.innerHTML = d.of ? `<div class="in set">${d.of.map(o => `<img src="img/${o.img}.webp" alt="">`).join("")}</div>` : `<div class="in">${pic(d, "(max-width:820px) 86vw, 640px")}</div>`; };
+
+let pos = 0, goal = 0, W, H, big, size, R, cx, cy, A;
+function measure() { W = innerWidth; H = innerHeight; big = W > 820;
+  size = big ? Math.min(W * .46, H * .74) : Math.min(W * .88, H * .45);
+  R = size * (big ? 1.95 : 1.55); A = big ? .47 : .6; cx = big ? W * .29 : W / 2; cy = big ? H * .5 : 76 + size * .5;
+  document.documentElement.style.setProperty("--top", cy + size / 2 + 22 + "px"); }
+const wrap = x => ((x % N) + N + N / 2) % N - N / 2;
+function draw() {
+  els.forEach((e, i) => { const d = wrap(i - pos), a = d * A; if (Math.abs(d) > 2.2) { e.style.visibility = "hidden"; return; }
+    fill(i); const s = 1 - Math.min(Math.abs(d), 1) * .3, tall = S[i].cat === "sandwich", w = size * (tall ? .74 : S[i].of ? .86 : 1);
+    const x = big ? cx - R + R * Math.cos(a) : cx - R * Math.sin(a), y = big ? cy + R * Math.sin(a) : cy - R + R * Math.cos(a);
+    e.style.visibility = "visible"; e.style.width = w + "px"; e.style.height = size + "px"; e.style.zIndex = 9 - Math.round(Math.abs(d) * 2);
+    e.style.transform = `translate(${x - w / 2}px,${y - size / 2}px) rotate(${d * (big ? 78 : -78)}deg) scale(${s})`; });
+}
+let cur = -1;
+function tell() { const i = ((Math.round(goal) % N) + N) % N; if (i === cur) return; cur = i; const d = S[i], [bg, fg] = LOOK[d.id];
+  document.documentElement.style.setProperty("--bg", bg); document.documentElement.style.setProperty("--fg", fg);
+  els.forEach((e, j) => e.classList.toggle("on", j === i));
+  $("say").innerHTML = `<div class="sw row"><h1>${d.name}</h1><span class="num">${fa(d.price)}</span></div><ul class="sw">${(d.items || d.of.map(o => o.name)).map(t => `<li>${t}</li>`).join("")}</ul>${(d.sausage || []).length ? `<div class="who sw">${d.sausage.map(k => `<span><img src="img/${SAUSAGES[k].img}.webp" alt="">${SAUSAGES[k].name}</span>`).join("")}</div>` : ""}`;
+  document.querySelectorAll("#cats .k").forEach(b => b.classList.toggle("on", b.dataset.c === d.cat)); }
+let run = false;
+function tick() { const gap = goal - pos; pos += gap * .13; if (Math.abs(gap) < .0015 && !hold) { pos = goal; run = false; draw(); return; } draw(); requestAnimationFrame(tick); }
+const go = g => { goal = g; tell(); if (calm) { pos = goal; draw(); } else if (!run) { run = true; requestAnimationFrame(tick); } };
+const step = n => go(Math.round(goal) + n), to = i => go(Math.round(goal) + Math.round(wrap(i - Math.round(goal))));
+
+$("cats").innerHTML = CATS.map(c => `<button type="button" class="k" data-c="${c.id}">${c.name}</button>`).join("") + `<span class="step"><button type="button" id="prev" aria-label="قبلی"><svg viewBox="0 0 24 24"><path d="M4 16l8-8 8 8"/></svg></button><button type="button" id="next" aria-label="بعدی"><svg viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></svg></button></span>`;
+document.querySelectorAll("#cats .k").forEach(b => b.onclick = () => to(S.findIndex(d => d.cat === b.dataset.c)));
+$("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
+
+// Turn it: scroll, drag or swipe, arrow keys
+let hold = false, from, start;
+// One scroll gesture turns the wheel once. A trackpad keeps sending movement for about a second after the fingers
+// lift, so that fading tail is ignored. A new push (movement that grows again), a change of direction or a pause counts as a new gesture.
+let wAt = 0, wDir = 0, wSum = 0, wPeak = 0, wLow = 0, wTurned = -1e9, wReady = true;
+addEventListener("wheel", e => { if ($("dlg").open) return;
+  const raw = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : -e.deltaX, v = raw * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1), a = Math.abs(v), dir = Math.sign(v), t = performance.now();
+  if (!a) return;
+  const pause = t - wAt > 160, turned = t - wTurned; wAt = t;
+  if (pause || (dir !== wDir && a > 3)) { wReady = true; wSum = 0; wPeak = 0; wLow = a; wDir = dir; }
+  wPeak = Math.max(wPeak, a);
+  if (!wReady) { wLow = turned < 320 ? a : Math.min(wLow, a);
+    if ((turned > 320 && a > wLow * 2 + 12) || (turned > 750 && a > 60 && a >= wPeak * .8)) { wReady = true; wSum = 0; wPeak = a; } }
+  if (!wReady) return;
+  wSum += v; if (Math.abs(wSum) < 24) return;
+  wReady = false; wLow = a; wTurned = t; step(dir); }, { passive: true });
+stage.onpointerdown = e => { hold = true; from = big ? e.clientY : e.clientX; start = goal; stage.setPointerCapture(e.pointerId); };
+stage.onpointermove = e => { if (!hold) return; const d = (big ? from - e.clientY : e.clientX - from) / (size * .82); goal = start + d; if (!run) { run = true; requestAnimationFrame(tick); } };
+const drop = () => { if (!hold) return; hold = false; const d = goal - start; go(Math.abs(d) > .12 ? start + Math.sign(d) * Math.max(1, Math.round(Math.abs(d))) : start); };
+stage.onpointerup = drop; stage.onpointercancel = drop;
+addEventListener("keydown", e => { if ($("dlg").open) return; if (["ArrowDown", "ArrowLeft"].includes(e.key)) step(1); if (["ArrowUp", "ArrowRight"].includes(e.key)) step(-1); });
+addEventListener("resize", () => { measure(); draw(); });
+
+// The whole menu on the tablecloth. Tapping a dish closes it and turns the wheel to that dish.
+const TABLE = [["salad",-4],["platefries",4],["platemash",-7],["pesto",7],["tomato",-5],["cheddar",9],["sturkij",-6],["sitalian",3],["schorizo",-3],["fries",5],["topping",0],["sauce",0]];
+const short = n => n.replace("بشخاب سوسیج", "بشخاب").replace("ساندویج سوسیج", "ساندویج");
+const lay = () => { if ($("all").firstChild) return;
+  $("all").innerHTML = `<div class="top">${logo("fa")}<button type="button" class="pill" id="shut">برگرد به چرخ</button></div><div class="grid">${TABLE.map(([id, rot]) => { const i = S.findIndex(d => d.id === id), d = S[i];
+    return `<button type="button" class="d" data-i="${i}" style="--rot:${rot}deg"><span class="pic${d.of ? d.of.length > 2 ? " four" : " two" : ""}">${(d.of || [d]).map(o => `<img src="img/${o.img}${d.of ? "" : "-s"}.webp" alt="" draggable="false">`).join("")}</span><span class="slip">${short(d.name)}<i>${fa(d.price)}</i></span></button>`; }).join("")}</div>
+<div class="foot"><span>${INFO.unit}</span><span>${INFO.hours}، ${INFO.closed}</span><span>${INFO.place}، ${INFO.placeMore}</span><a dir="ltr" href="tel:${INFO.tel}">${INFO.phone}</a><a dir="ltr" href="${INFO.instaUrl}">@${INFO.insta}</a></div>`;
+  $("shut").onclick = () => leave(); $("all").querySelectorAll(".d").forEach(b => b.onclick = () => leave(+b.dataset.i)); };
+// The phone's Back button closes the tablecloth instead of leaving the menu
+let pick = null;
+const mark = (how, hash) => { try { history[how](hash ? { all: 1 } : null, "", hash || location.pathname + location.search); } catch {} };
+const show = () => { lay(); if (!$("dlg").open) { $("dlg").showModal(); $("dlg").scrollTop = 0; } };
+const hide = () => { if ($("dlg").open) $("dlg").close(); if (pick !== null) { to(pick); pick = null; } };
+const leave = i => { pick = i ?? null; if (history.state?.all) history.back(); else { mark("replaceState"); hide(); } };
+$("open").onclick = () => { mark("pushState", "#all"); show(); };
+$("dlg").oncancel = e => { e.preventDefault(); leave(); };
+addEventListener("popstate", () => location.hash === "#all" ? show() : hide());
+addEventListener("load", () => setTimeout(lay, 600)); // its small pictures wait until the first dish has loaded
+
+measure(); tell(); draw();
+if (location.hash === "#all") { mark("replaceState"); mark("pushState", "#all"); show(); }
+}
+</script>
+</body>
+</html>
