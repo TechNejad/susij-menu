@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیش‌نمایش منوج سوسیج</title>
+<meta name="robots" content="noindex">
+<!-- Only for us while we build: shows menu.html at phone or computer size. Guests get menu.html itself. -->
+<script>
+// A real phone goes straight to the menu
+if (matchMedia("(pointer:coarse) and (max-width:760px), (pointer:coarse) and (max-height:500px)").matches) location.replace("menu.html");
+</script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light;--ink:#120f0e;--cream:#F4F1DD;--red:#BF0000}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{display:flex;flex-direction:column;background:#d9d5bd;font:700 16px/1.5 Vazirmatn,Tahoma,sans-serif;overflow:hidden}
+.bar{flex:none;display:flex;justify-content:center;background:var(--ink);color:var(--cream)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-width:120px;min-height:48px;padding:0 20px}
+button[aria-pressed=true]{background:var(--red);color:#fff}
+button:focus-visible{outline:3px solid var(--cream);outline-offset:-6px}
+#view{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+iframe{display:block;flex:none;border:0;width:100%;height:100%;background:#fff}
+/* 390 x 700 is what is left of an ordinary phone's screen once the browser's own bars are on it */
+.phone iframe{width:410px;height:720px;border:10px solid var(--ink);border-radius:44px;transform:scale(var(--z,1))}
+</style>
+</head>
+<body>
+<div class="bar" role="group" aria-label="اندازه صفحه"><button type="button" id="phone">موبایل</button><button type="button" id="desk">کامپیوتر</button></div>
+<div id="view"><iframe id="f" title="منوج سوسیج"></iframe></div>
+<script>
+{
+const $ = id => document.getElementById(id), view = $("view"), f = $("f");
+f.src = "menu.html?" + Date.now(); // always the newest build, not a saved copy
+const fit = () => view.style.setProperty("--z", Math.min(1, (view.clientHeight - 24) / 720, (view.clientWidth - 24) / 410));
+const size = phone => { view.classList.toggle("phone", phone); $("phone").setAttribute("aria-pressed", phone); $("desk").setAttribute("aria-pressed", !phone); fit(); };
+// The choice stays in the address (#phone), so a refresh or a shared link opens the same view
+const pick = phone => { try { history.replaceState(history.state, "", phone ? "#phone" : location.pathname); } catch {} size(phone); f.contentWindow.focus(); };
+$("phone").onclick = () => pick(true); $("desk").onclick = () => pick(false);
+addEventListener("resize", fit); addEventListener("hashchange", () => size(location.hash === "#phone"));
+size(location.hash === "#phone");
+}
+</script>
+</body>
+</html>
